@@ -1,0 +1,9 @@
+.git
+.gitignore
+.env
+.python-version
+.vscode
+__pycache__
+*.py[cod]
+.venv
+data/*.db*

@@ -1,0 +1,11 @@
+{
+  "editor.inlineSuggest.enabled": true,
+  "editor.quickSuggestions": {
+    "comments": "on",
+    "strings": "on",
+    "other": "on"
+  },
+  "editor.suggestOnTriggerCharacters": false,
+"editor.wordBasedSuggestions": "off",
+"python.terminal.useEnvFile": true
+}

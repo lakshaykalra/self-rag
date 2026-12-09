@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#f7f9f6">
+	<title>Enterprise self rag</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="/static/styles.css">
+	<script src="/static/app.js" defer></script>
+</head>
+<body>
+	<div class="app-shell">
+		<header class="topbar">
+			<a class="brand" href="/" aria-label="Enterprise self rag home">
+				<span class="brand-mark" aria-hidden="true">e</span>
+				<span>Enterprise self rag</span>
+			</a>
+			<div class="topbar-right">
+				<span class="service-status"><span class="status-dot"></span>Ready</span>
+				<span class="avatar" aria-label="Alex">AK</span>
+			</div>
+		</header>
+
+		<aside class="sidebar" aria-label="Workspace and knowledge sources">
+			<button class="new-chat" id="new-chat" type="button"><span aria-hidden="true">+</span> New chat</button>
+			<div class="section-label">Workspace</div>
+			<div class="history-item" aria-current="page"><span aria-hidden="true">◷</span> Current conversation</div>
+
+			<div class="sidebar-divider"></div>
+			<div class="sources-heading">
+				<h2 class="section-label">Knowledge sources</h2>
+				<span class="api-badge">API not connected</span>
+			</div>
+			<div class="dropzone" id="dropzone">
+				<span class="upload-symbol" aria-hidden="true">↑</span>
+				<strong>Add your documents</strong>
+				<span class="drop-description">Drop files or a folder here<br>to add them to your knowledge base</span>
+				<div class="upload-actions">
+					<button class="upload-button primary-upload" type="button" data-file-picker="files"><span aria-hidden="true">＋</span> Files</button>
+					<button class="upload-button" type="button" data-file-picker="folder"><span aria-hidden="true">▧</span> Folder</button>
+				</div>
+				<span class="file-types">PDF · DOCX · TXT · MD</span>
+			</div>
+			<input class="visually-hidden" id="file-input" type="file" accept=".pdf,.docx,.txt,.md" multiple>
+			<input class="visually-hidden" id="directory-input" type="file" accept=".pdf,.docx,.txt,.md" webkitdirectory directory multiple>
+			<div class="upload-queue" id="upload-queue" hidden>
+				<div class="queue-heading"><span id="queue-count">0 files selected</span><button id="clear-uploads" type="button">Clear</button></div>
+				<ul class="queue-list" id="queue-list"></ul>
+			</div>
+			<p class="upload-notice" id="upload-notice"><span aria-hidden="true">i</span><span>File selection is ready. Uploading will be enabled when the ingestion API is connected.</span></p>
+			<p class="upload-feedback" id="upload-feedback" role="status" aria-live="polite"></p>
+
+			<div class="sidebar-footer"><span aria-hidden="true">◈</span> Internal knowledge assistant</div>
+		</aside>
+
+		<nav class="mobile-tools" aria-label="Chat and document actions">
+			<button class="mobile-new-chat" id="mobile-new-chat" type="button"><span aria-hidden="true">＋</span> New chat</button>
+			<button class="mobile-upload" type="button" data-file-picker="files"><span aria-hidden="true">↑</span> Add files</button>
+			<button class="mobile-upload" type="button" data-file-picker="folder"><span aria-hidden="true">▧</span> Folder</button>
+		</nav>
+
+		<main class="main-panel">
+			<section class="conversation" id="conversation" aria-label="Conversation" aria-live="polite">
+				<div class="welcome" id="welcome">
+					<div class="eyebrow"><span></span> Knowledge assistant</div>
+					<h1>Good afternoon, Alex</h1>
+					<p>Ask a question about your team's documents and procedures.</p>
+					<div class="suggestions" aria-label="Suggested questions">
+						<button type="button" class="suggestion">What is the checkout rollback procedure?</button>
+						<button type="button" class="suggestion">How should I respond to high CPU on payments?</button>
+					</div>
+				</div>
+				<div class="messages" id="messages"></div>
+			</section>
+
+			<div class="composer-area">
+				<form class="composer" id="chat-form">
+					<label class="visually-hidden" for="question-input">Ask a question about your internal knowledge</label>
+					<textarea id="question-input" name="question" rows="1" minlength="2" maxlength="2000" placeholder="Ask a question about your internal knowledge..." required></textarea>
+					<div class="composer-bottom">
+						<span class="keyboard-hint">Enter to send <span>·</span> Shift + Enter for a new line</span>
+						<span class="question-length" id="question-length">0 / 2000</span>
+						<button class="send-button" id="send-button" type="submit" disabled>Send <span aria-hidden="true">↑</span></button>
+					</div>
+				</form>
+				<p class="disclaimer">Answers are generated from available context. Verify critical information against source documents.</p>
+			</div>
+		</main>
+	</div>
+</body>
+</html>
