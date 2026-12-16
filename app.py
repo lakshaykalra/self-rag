@@ -5,8 +5,8 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
-from src.self_rag import run_self_rag
-from src.models import ChatRequest,ChatResponse
+from self_rag.self_rag import run_self_rag
+from self_rag.models import ChatRequest,ChatResponse
 
 app = FastAPI()
 BASE_DIR = Path(__file__).resolve().parent

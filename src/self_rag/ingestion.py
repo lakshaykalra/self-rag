@@ -12,9 +12,9 @@ from hashlib import sha256
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-from vectorstore import get_vector_store
+from self_rag.vectorstore import get_vector_store
 
-from config import get_settings
+from self_rag.config import get_settings
 
 
 SUPPORTED = {'.pdf', '.docx', '.md', '.txt'}

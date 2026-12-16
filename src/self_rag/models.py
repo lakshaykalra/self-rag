@@ -13,4 +13,6 @@ class ChatResponse(BaseModel):
     reason: str
     is_retrieval_required: bool
     sup_result: str
-    evidences: List[str]
+    evidences: list[str]
+    is_topic_violation: bool
+    is_content_violation: bool

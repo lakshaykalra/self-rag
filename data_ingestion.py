@@ -1,6 +1,6 @@
-from ingestion import ingest_directory, SUPPORTED
+from self_rag.ingestion import ingest_directory, SUPPORTED
 from pathlib import Path
-from src.config import get_settings
+from self_rag.config import get_settings
 
 DOCUMENT_DIR = Path(__file__).resolve().parent / "documents"
 
